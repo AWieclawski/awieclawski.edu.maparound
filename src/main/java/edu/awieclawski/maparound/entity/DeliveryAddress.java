@@ -1,5 +1,8 @@
 package edu.awieclawski.maparound.entity;
 
+import lombok.Getter;
+
+@Getter
 public class DeliveryAddress {
 
     private String forename;
@@ -8,17 +11,9 @@ public class DeliveryAddress {
     private String postalcode;
     private String county;
 
-    public String getForename() {
-        return forename;
-    }
-
     public DeliveryAddress setForename(String forename) {
         this.forename = forename;
         return this;
-    }
-
-    public String getSurname() {
-        return surname;
     }
 
     public DeliveryAddress setSurname(String surname) {
@@ -26,26 +21,14 @@ public class DeliveryAddress {
         return this;
     }
 
-    public String getStreet() {
-        return street;
-    }
-
     public DeliveryAddress setStreet(String street) {
         this.street = street;
         return this;
     }
 
-    public String getPostalcode() {
-        return postalcode;
-    }
-
     public DeliveryAddress setPostalcode(String postalcode) {
         this.postalcode = postalcode;
         return this;
-    }
-
-    public String getCounty() {
-        return county;
     }
 
     public DeliveryAddress setCounty(String county) {

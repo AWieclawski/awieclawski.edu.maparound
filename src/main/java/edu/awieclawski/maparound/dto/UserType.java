@@ -1,16 +1,20 @@
-package edu.awieclawski.maparound.core;
+package edu.awieclawski.maparound.dto;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
-import java.util.NoSuchElementException;
-
-public enum  UserType {
+public enum UserType {
 
     EXTERNAL("100"),
     INTERNAL("101");
 
-    private String id;
+    private static final String ERR_MESSAGE = "Value with id = %s does not exist in [%s] enum";
+
+    public static String getErrorMessage(String variable) {
+        return String.format(ERR_MESSAGE, variable, UserType.class.getSimpleName());
+    }
+
+    private final String id;
 
     UserType(String id) {
         this.id = id;
@@ -30,9 +34,6 @@ public enum  UserType {
             }
         }
 
-        throw new NoSuchElementException(String.format(
-                "%s with id = %d does not exist",
-                UserType.class.getName(),
-                id));
+        throw new IllegalArgumentException(getErrorMessage(id));
     }
 }

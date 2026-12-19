@@ -1,4 +1,4 @@
-package edu.awieclawski.maparound.core;
+package edu.awieclawski.maparound.dto;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -6,15 +6,15 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 
 @Getter
-public class UserTypeData {
+public class UserTypeDTO {
 
-    private final UserData userData;
+    private final UserDTO userData;
 
     private final UserType userType;
 
 
     @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-    public UserTypeData(@JsonProperty("userData") UserData userData, @JsonProperty("userType") UserType userType) {
+    public UserTypeDTO(@JsonProperty("userData") UserDTO userData, @JsonProperty("userType") UserType userType) {
         this.userData = userData;
         this.userType = userType;
     }

@@ -1,16 +1,14 @@
 package edu.awieclawski.maparound.mapstruct.mappingCollections.model;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.List;
 
+@Setter
+@Getter
 public class Company {
 
     private List<Employee> employees;
 
-    public List<Employee> getEmployees() {
-        return employees;
-    }
-
-    public void setEmployees(List<Employee> employees) {
-        this.employees = employees;
-    }
 }

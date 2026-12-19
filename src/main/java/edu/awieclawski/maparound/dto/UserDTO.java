@@ -1,18 +1,18 @@
-package edu.awieclawski.maparound.core;
+package edu.awieclawski.maparound.dto;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import lombok.Getter;
 
 import java.time.LocalDate;
 import java.util.Map;
 
-//@Getter
-//@RequiredArgsConstructor
-@JsonIgnoreProperties(ignoreUnknown=true)
-public class UserData {
+@Getter
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class UserDTO {
 
     private final long id;
 
@@ -27,8 +27,8 @@ public class UserData {
 
 
     //@JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-    public UserData(@JsonProperty("id") long id, @JsonProperty("firstName") String firstName,
-                    @JsonProperty("lastName") String lastName, @JsonProperty("city") String city) {
+    public UserDTO(@JsonProperty("id") long id, @JsonProperty("firstName") String firstName,
+                   @JsonProperty("lastName") String lastName, @JsonProperty("city") String city) {
         System.out.println("Constructor properties arg");
         this.id = id;
         this.firstName = firstName;
@@ -38,7 +38,7 @@ public class UserData {
     }
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    public UserData(Map<String,String> map) throws JsonProcessingException {
+    public UserDTO(Map<String, String> map) throws JsonProcessingException {
         System.out.println("Constructor delegating arg: " + map.get("id"));
         this.id = Long.parseLong(map.get("id"));
         this.firstName = map.get("firstName");
@@ -46,34 +46,14 @@ public class UserData {
         this.city = map.get("city");
     }
 
-    public UserData(long id, String firstName,
-                    String lastName, String city, LocalDate createdDate) {
+    public UserDTO(long id, String firstName,
+                   String lastName, String city, LocalDate createdDate) {
         System.out.println("Constructor2");
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.city = city;
         this.createdDate = createdDate;
-    }
-
-    public long getId() {
-        return id;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public String getCity() {
-        return city;
-    }
-
-    public LocalDate getCreatedDate() {
-        return createdDate;
     }
 
     @Override

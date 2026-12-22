@@ -2,6 +2,7 @@ package edu.awieclawski.maparound.dto;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
+import edu.awieclawski.maparound.exceptions.JsonValueException;
 
 public enum UserType {
 
@@ -33,7 +34,8 @@ public enum UserType {
                 return type;
             }
         }
-
-        throw new IllegalArgumentException(getErrorMessage(id));
+        String errMessage = UserType.getErrorMessage(id);
+        System.out.println("ERR_MESSAGE_INN: " + errMessage);
+        throw new JsonValueException(errMessage);
     }
 }

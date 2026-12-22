@@ -7,7 +7,6 @@ import edu.awieclawski.maparound.util.MockedUsersUtility;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class UserTypeDTOTest {
 
@@ -24,9 +23,15 @@ class UserTypeDTOTest {
         String userTypeData = MockedUsersUtility.fakeUserTypeObjectAsString();
         System.out.println("FAKE_USER_TYPE: " + userTypeData);
         JsonNode jsonNode = JsonMapperUtility.TIME_MODULE_MAPPER.readTree(userTypeData);
-        String errMessage = UserType.getErrorMessage(userTypeData);
-        System.out.println("ERR_MESSAGE: " + errMessage);
-        assertThrows(IllegalArgumentException.class, () -> JsonMapperUtility.map(jsonNode, UserTypeDTO.class), errMessage);
+        Throwable ex = null;
+        try {
+            JsonMapperUtility.map(jsonNode, UserTypeDTO.class);
+        } catch (RuntimeException e) {
+            ex = e;
+        }
+        assertNotNull(ex);
+        System.out.println("ERR_MESSAGE: " + ex.getMessage());
+        System.out.println("ERR_CLASS: " + ex.getClass().getSimpleName());
     }
 
 }

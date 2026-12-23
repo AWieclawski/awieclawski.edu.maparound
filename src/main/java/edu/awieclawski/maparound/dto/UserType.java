@@ -3,7 +3,11 @@ package edu.awieclawski.maparound.dto;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 import edu.awieclawski.maparound.exceptions.JsonValueException;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@Getter
+@RequiredArgsConstructor
 public enum UserType {
 
     EXTERNAL("100"),
@@ -11,15 +15,11 @@ public enum UserType {
 
     private static final String ERR_MESSAGE = "Value with id = %s does not exist in [%s] enum";
 
-    public static String getErrorMessage(String variable) {
+    private static String getErrorMessage(String variable) {
         return String.format(ERR_MESSAGE, variable, UserType.class.getSimpleName());
     }
 
     private final String id;
-
-    UserType(String id) {
-        this.id = id;
-    }
 
     @JsonValue
     public String getId() {
@@ -28,14 +28,12 @@ public enum UserType {
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static UserType fromId(String id) {
-        System.out.println("Entered creator method: " + id);
         for (UserType type : UserType.values()) {
             if (type.getId().equals(id)) {
                 return type;
             }
         }
         String errMessage = UserType.getErrorMessage(id);
-        System.out.println("ERR_MESSAGE_INN: " + errMessage);
         throw new JsonValueException(errMessage);
     }
 }

@@ -2,26 +2,26 @@ package edu.awieclawski.maparound.dto;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
+import edu.awieclawski.maparound.exceptions.DeserializeException;
 import edu.awieclawski.maparound.mapper.JsonMapperUtility;
-import edu.awieclawski.maparound.util.MockedUsersUtility;
+import edu.awieclawski.maparound.util.MockedObjectsUtility;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class UserTypeDTOTest {
 
     @Test
     public void deserializeImmutableObjects() throws JsonProcessingException {
-        String userTypeData = JsonMapperUtility.TIME_MODULE_MAPPER.writeValueAsString(MockedUsersUtility.getMockedUserTypeData());
-        System.out.println("USER_TYPE: " + userTypeData);
+        String userTypeData = JsonMapperUtility.TIME_MODULE_MAPPER.writeValueAsString(MockedObjectsUtility.getMockedUserTypeData());
         UserTypeDTO user = JsonMapperUtility.TIME_MODULE_MAPPER.readValue(userTypeData, UserTypeDTO.class);
         assertNotNull(user);
     }
 
     @Test
-    public void serializeFakeImmutableObjects() throws JsonProcessingException {
-        String userTypeData = MockedUsersUtility.fakeUserTypeObjectAsString();
-        System.out.println("FAKE_USER_TYPE: " + userTypeData);
+    public void serializeFakeUserTypeDTOJson_with_fakeUserTypeIdNumber() throws JsonProcessingException {
+        String userTypeData = MockedObjectsUtility.fakeUserTypeObjectAsString();
         JsonNode jsonNode = JsonMapperUtility.TIME_MODULE_MAPPER.readTree(userTypeData);
         Throwable ex = null;
         try {
@@ -30,8 +30,8 @@ class UserTypeDTOTest {
             ex = e;
         }
         assertNotNull(ex);
-        System.out.println("ERR_MESSAGE: " + ex.getMessage());
-        System.out.println("ERR_CLASS: " + ex.getClass().getSimpleName());
+        assertTrue(ex.getMessage().contains(UserType.class.getSimpleName()));
+        assertTrue(ex.getClass().getSimpleName().contains(DeserializeException.class.getSimpleName()));
     }
 
 }
